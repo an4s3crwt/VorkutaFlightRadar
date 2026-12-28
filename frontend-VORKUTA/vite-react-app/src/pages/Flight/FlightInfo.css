@@ -1,0 +1,269 @@
+/* --- GLOBAL CONTAINER --- */
+.flight-info-container {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #0f1419;
+    background-color: #fff;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* --- HEADER & STATUS --- */
+.flight-header {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #e1e1e1;
+    padding-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.flight-header h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.back-btn-header {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #536471;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+.back-btn-header:hover { background: #f3f4f6; }
+
+.refresh-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #1d9bf0;
+    font-size: 1.2rem;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+.refresh-btn:hover { background: #e8f5fe; }
+
+.last-update {
+    color: #536471;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Status Alerts */
+.status-alert {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+}
+.status-in-air { background-color: #e8f5fe; color: #1d9bf0; border: 1px solid #1d9bf0; }
+.status-on-ground { background-color: #e7f9ed; color: #00ba7c; border: 1px solid #00ba7c; }
+.status-not-live, .status-unknown { background-color: #f7f9fa; color: #536471; border: 1px solid #e1e1e1; }
+
+/* --- CONTENT GRID --- */
+.flight-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Map takes more space */
+    gap: 1.5rem;
+}
+
+.map-container {
+    height: 600px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1; /* Fix z-index stacking issues */
+}
+.flight-map { height: 100%; width: 100%; }
+
+/* --- RIGHT COLUMN (DETAILS) --- */
+.flight-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Route Info */
+.route-info, .flight-stats, .aircraft-info {
+    background-color: #f7f9fa;
+    border-radius: 12px;
+    padding: 1.25rem;
+    border: 1px solid #eff3f4;
+}
+
+.route-info h3, .aircraft-info h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: #0f1419;
+}
+
+.route-airports {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.airport { flex: 1; }
+.airport-label { font-size: 0.75rem; color: #536471; text-transform: uppercase; letter-spacing: 0.5px; }
+.airport-name { font-weight: 700; font-size: 1.1rem; margin: 4px 0; color: #0f1419; }
+.airport-code { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: #536471; }
+.route-separator { font-size: 1.5rem; color: #cfd9de; padding: 0 10px; }
+
+/* Stats Grid */
+.flight-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+.stat-item { text-align: center; background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #eff3f4; }
+.stat-label { font-size: 0.75rem; color: #536471; margin-bottom: 4px; }
+.stat-value { font-weight: 800; font-size: 1.25rem; color: #0f1419; }
+
+/* Aircraft Info */
+.aircraft-content { display: flex; gap: 1rem; align-items: flex-start; }
+.aircraft-text { flex: 1; }
+.info-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem; border-bottom: 1px dashed #e1e1e1; padding-bottom: 4px; }
+.info-label { font-weight: 600; color: #536471; }
+.info-value { color: #0f1419; font-weight: 500; }
+
+.aircraft-image {
+    width: 120px;
+    height: 80px;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #eff3f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.aircraft-image img { max-width: 100%; max-height: 100%; object-fit: cover; }
+
+/* --- AI PREDICTION CARD --- */
+.prediction-card {
+    grid-column: 1 / -1;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 10px;
+    border: 1px solid #e1e1e1;
+    border-left: 5px solid #ccc;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Card States */
+.prediction-card.on-time { border-left-color: #2ecc71; background: linear-gradient(to right, #f0fff4, #ffffff); }
+.prediction-card.moderate-delay { border-left-color: #f1c40f; background: linear-gradient(to right, #fffcf0, #ffffff); }
+.prediction-card.severe-delay { border-left-color: #e74c3c; background: linear-gradient(to right, #fff0f0, #ffffff); }
+.prediction-card.scheduled-state { border-left-color: #3498db; background: linear-gradient(to right, #f0f8ff, #ffffff); }
+
+.prediction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #536471;
+    font-weight: 700;
+}
+
+.prediction-body { display: flex; align-items: center; gap: 15px; }
+.status-icon { font-size: 2.2rem; }
+.on-time .status-icon { color: #2ecc71; }
+.moderate-delay .status-icon { color: #f1c40f; }
+.severe-delay .status-icon { color: #e74c3c; }
+.scheduled-state .status-icon { color: #3498db; }
+
+.status-details { display: flex; flex-direction: column; flex: 1; }
+.status-main { font-size: 1.25rem; font-weight: 800; color: #0f1419; }
+.status-sub { font-size: 0.85rem; color: #536471; margin-bottom: 6px; }
+
+/* Probability Bar */
+.probability-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.probability-bar-fill { height: 100%; border-radius: 3px; }
+.on-time .probability-bar-fill { background-color: #2ecc71; }
+.moderate-delay .probability-bar-fill { background-color: #f1c40f; }
+.severe-delay .probability-bar-fill { background-color: #e74c3c; }
+.scheduled-state .probability-bar-fill { background-color: #3498db; }
+
+.prob-text { font-size: 0.7rem; color: #536471; margin-top: 4px; text-align: right; }
+.refresh-card-btn {
+    border: 1px solid #eff3f4;
+    background: #fff;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: #536471;
+}
+.refresh-card-btn:hover { background: #f7f9fa; color: #0f1419; }
+
+/* --- 🛑 LEAFLET POPUP STYLES (CRITICAL FIX) 🛑 --- */
+
+/* 1. Wrapper (The Bubble) */
+.leaflet-popup-content-wrapper {
+    background: rgba(255, 255, 255, 0.95) !important; /* Slightly transparent */
+    border-radius: 12px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+    padding: 0 !important; /* Reset padding */
+    border: none !important;
+}
+
+/* 2. Content Area */
+.leaflet-popup-content {
+    margin: 0 !important; /* Reset margin */
+    width: 160px !important; /* Fixed width */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* 3. The Arrow Tip */
+.leaflet-popup-tip {
+    background: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* 4. Close Button */
+.leaflet-popup-close-button {
+    display: none !important; /* Hide close button for cleaner look on hover popups */
+}
+
+/* 5. Custom Content inside the Popup (JSX classes) */
+.leaflet-popup-content .text-center {
+    padding: 12px 16px;
+    text-align: center;
+    color: #374151;
+}
+
+.leaflet-popup-content strong {
+    display: block;
+    font-size: 1.1rem;
+    color: #1d9bf0; /* Twitter/Flighty Blue */
+    margin-bottom: 6px;
+    border-bottom: 1px solid #f3f4f6;
+    padding-bottom: 6px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .flight-content { grid-template-columns: 1fr; }
+    .map-container { height: 400px; }
+    .aircraft-content { flex-direction: column; }
+    .aircraft-image { width: 100%; height: 150px; margin-top: 10px; }
+}
