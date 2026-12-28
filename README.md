@@ -69,34 +69,81 @@
 
 ## System Architecture
 
-The repository is structured as a **monorepo** with a decoupled frontend and backend:
+The repository is structured as a **monorepo** with a containerized Laravel backend and a decoupled React + Vite frontend:
 
 ```text
 VorkutaFlightRadar/
 │
-├── frontend-VORKUTA/
-│   └── vite-react-app/        # React + Vite + Tailwind CSS + Leaflet client (Vercel)
-│       ├── vercel.json        # SPA rewrites for React Router
-│       ├── vite.config.js     # Build config + local dev proxy
-│       └── src/               # Views (Map, Scanner, Data Hub), AuthContext, API client
+├── backend-VORKUTA/                  # Containerized Laravel REST API (Render + Neon)
+│   ├── app/
+│   │   └── Http/Controllers/         # Flights, HexDB proxy, delay prediction & auth logic
+│   ├── bootstrap/                    # Framework bootstrap & cache
+│   ├── config/
+│   │   └── cors.php                  # CORS policy for Vercel origins
+│   ├── database/                     # Migrations, factories & seeders (PostgreSQL)
+│   ├── public/                       # Front controller & public assets
+│   ├── resources/                    # Views & backend assets
+│   ├── routes/
+│   │   └── api.php                   # REST endpoints under /api/v1
+│   ├── storage/                      # Logs & framework cache
+│   ├── tests/                        # Automated test suite
+│   ├── .editorconfig
+│   ├── .env.example                  # Environment variables template
+│   ├── .gitattributes
+│   ├── .gitignore
+│   ├── artisan                       # Laravel CLI
+│   ├── composer.json                 # PHP dependencies
+│   ├── composer.lock
+│   ├── Dockerfile                    # Docker image definition for Render
+│   ├── package.json                  # Backend tooling dependencies
+│   ├── phpunit.xml                   # PHPUnit configuration
+│   ├── README.md
+│   ├── render_start.sh               # Container startup script
+│   ├── vhost.conf                    # Virtual host web server config
+│   └── vite.config.js
 │
-├── backend-VORKUTA/           # Laravel REST API + Neon PostgreSQL (Render)
-│   ├── app/Http/Controllers/  # Flight feeds, HexDB proxy, delay prediction, and auth controllers
-│   ├── config/cors.php        # CORS configuration for Vercel origins
-│   └── routes/api.php         # API endpoints under /api/v1
+├── frontend-VORKUTA/                 # Client workspace (Vercel)
+│   ├── .github/                      # GitHub workflows / templates
+│   ├── .vscode/                      # Editor settings
+│   └── vite-react-app/               # React + Vite + Tailwind CSS + Leaflet SPA
+│       ├── public/                   # Static assets
+│       ├── src/                      # Views (Map, Scanner, Data Hub), AuthContext & API client
+│       ├── .gitignore
+│       ├── index.html
+│       ├── package.json
+│       ├── README.md
+│       ├── tailwind.config.js
+│       ├── vercel.json               # SPA rewrites for React Router
+│       └── vite.config.js            # Build config + local dev proxy
 │
-└── docs/                      # Demo GIFs and screenshots
+├── docs/                             # Demo GIF & screenshots for README
+└── README.md
 ```
 
 ### Production Deployment
 
 * **Frontend:** Vercel (`Root Directory: frontend-VORKUTA/vite-react-app`)
-* **Backend API:** Render (`Root Directory: backend-VORKUTA`)
+* **Backend API:** Render via Docker (`Root Directory: backend-VORKUTA`, configured with `Dockerfile`, `render_start.sh`, and `vhost.conf`)
 * **Database:** Neon (PostgreSQL)
 * **Authentication:** Firebase Authentication + Laravel session tokens
 
-> **Note:** The backend runs on Render's free tier. After a period of inactivity, the first request may take roughly 30–50 seconds while the server wakes up.
+> **Note:** The backend runs on Render's free tier. After a period of inactivity, the first request may take roughly 30–50 seconds while the container wakes up.
 
+### Tech Stack
+
+<div align="center">
+
+![React](https://img.shields.io/badge/React-000000?style=flat-square&logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-171717?style=flat-square&logo=vite&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-000000?style=flat-square&logo=tailwindcss&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-171717?style=flat-square&logo=leaflet&logoColor=white)
+![Axios](https://img.shields.io/badge/Axios-000000?style=flat-square&logo=axios&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-171717?style=flat-square&logo=laravel&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-000000?style=flat-square&logo=docker&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/Neon_PostgreSQL-171717?style=flat-square&logo=postgresql&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-000000?style=flat-square&logo=firebase&logoColor=white)
+
+</div>
 ### Tech Stack
 
 <div align="center">
